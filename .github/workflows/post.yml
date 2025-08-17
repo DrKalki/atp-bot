@@ -2,15 +2,15 @@ name: daily tweet
 
 on:
   schedule:
-    - cron: "0 14 * * *"  # runs daily at 14:00 UTC
-  workflow_dispatch: # manual trigger
+    - cron: "0 16 * * *"   # 09:00 America/Los_Angeles = 16:00 UTC (adjust to taste)
+  workflow_dispatch:       # lets you run it manually
 
 jobs:
   tweet:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
